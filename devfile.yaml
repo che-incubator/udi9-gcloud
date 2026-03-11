@@ -2,7 +2,7 @@ schemaVersion: 2.3.0
 metadata:
   name: cloud-devfile
   displayName: UBI9 Universal Developer Image with GCloud
-  description: Development workspace using UBI9 universal developer image with Google Cloud SDK and Claude CLI installation on start
+  description: Development workspace using UBI9 universal developer image with Google Cloud SDK and Claude CLI installation
   version: 1.0.0
   tags:
     - gcloud
@@ -22,6 +22,3 @@ commands:
       commandLine: curl -fsSL https://claude.ai/install.sh -o claude-install.sh && chmod +x claude-install.sh && ./claude-install.sh
       component: tools
 
-events:
-  postStart:
-    - install-claude
