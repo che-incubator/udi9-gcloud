@@ -1,0 +1,27 @@
+schemaVersion: 2.3.0
+metadata:
+  name: cloud-devfile
+  displayName: UBI9 Universal Developer Image with GCloud
+  description: Development workspace using UBI9 universal developer image with Google Cloud SDK and Claude CLI installation on start
+  version: 1.0.0
+  tags:
+    - gcloud
+    - claude
+
+components:
+  - name: tools
+    container:
+      image: quay.io/abazko/universal-developer-image:ubi9-latest-gcloud
+      mountSources: true
+      memoryLimit: 4G
+
+commands:
+  - id: install-claude
+    exec:
+      label: Install Claude CLI
+      commandLine: curl -fsSL https://claude.ai/install.sh -o claude-install.sh && chmod +x claude-install.sh && ./claude-install.sh
+      component: tools
+
+events:
+  postStart:
+    - install-claude
